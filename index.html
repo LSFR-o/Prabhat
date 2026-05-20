@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prabhat Bhatta | Professional Portfolio</title>
+    <style>
+        /* Modern CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3b82f6;
+            --primary-hover: #1d4ed8;
+            --background-dark: #0f172a;
+            --background-card: #1e293b;
+            --background-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --text-light: #f8fafc;
+            --text-light-muted: #94a3b8;
+            --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.25rem 0;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* MULTI-PAGE VISIBILITY LOGIC */
+        .page-view {
+            display: none; /* Hide pages by default */
+            flex: 1;
+            width: 100%;
+        }
+
+        .page-view.active-page {
+            display: flex; /* Switched to flex to easily center sub-elements if needed */
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Hero / Landing Specific Overrides */
+        #home {
+            background: var(--gradient-hero);
+            color: var(--text-light);
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero {
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.15;
+            top: 20%;
+            left: 20%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.35rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-light-muted);
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 0.85rem 2.25rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Section Global Styles */
+        section {
+            padding: 8rem 2rem 6rem 2rem; /* Adjusted top padding to clear fixed header safely */
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }/*
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid var(--primary-color);
+            border-radius: 12px;
+            top: 15px;
+            left: 15px;
+            z-index: 0;
+            transition: var(--transition);
+        }*/
+
+        .about-image-wrapper:hover::before {
+            top: 8px;
+            left: 8px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5; 
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        } 
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #475569;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .edu-box {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        /* Portfolio/Projects Section */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light-muted);
+            font-weight: bold;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .card-img-mockup {
+            width: 80%;
+            height: 60%;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .card-content {
+            padding: 2rem 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .card-content p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section Form */
+        .contact-form {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            font-size: 1rem;
+            background-color: #f8fafc;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: var(--transition);
+        }
+
+        .contact-form button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--background-dark);
+            color: var(--text-light-muted);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: auto; /* Push to bottom */
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p span {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.25rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .hero-content h1 {
+                font-size: 2.75rem;
+            }
+            section {
+                padding: 11rem 2rem 4rem 2rem; /* Additional spacer adjustments for mobile stacked navigation */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a onclick="navigateTo('home')" class="logo">Prabhat<span>Bhatta.</span></a>
+            <ul class="nav-links">
+                <li><a onclick="navigateTo('home')" id="link-home" class="active">Home</a></li>
+                <li><a onclick="navigateTo('about')" id="link-about">About</a></li>
+                <li><a onclick="navigateTo('portfolio')" id="link-portfolio">Projects</a></li>
+                <li><a onclick="navigateTo('contact')" id="link-contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- LANDING / HOME PAGE -->
+    <div id="home" class="page-view active-page">
+        <section class="hero">
+            <div class="hero-content">
+                <p class="subtitle">Whats up whats up whats up</p>
+                <h1>Dipankar is a bitch  by <br><span>Prabhat Bhatta</span></h1>
+                <p>I am a web developer and designer dedicated to building beautiful, functional digital web experiences.</p>
+                <a onclick="navigateTo('portfolio')" class="btn">View My Work</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page-view">
+        <section>
+            <h2 class="section-title">About Me</h2>
+            <div class="about-container">
+                <div class="about-image-wrapper">
+                    <img src="myphoto.jpg.jpg" alt="Prabhat Bhatta" class="profile-img">
+                </div>
+
+                <div class="about-text-content" style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div class="about-text">
+                        <p>Hello! I'm <strong>Prabhat Bhatta</strong>. I specialize in clean layout design, responsive web development, and turning complex structural challenges into elegant, highly intuitive user interfaces.</p>
+                        <p>With a sharp eye for detail and a true passion for clean layouts, I successfully bridge the gap between creative visual designs and solid, scalable technical architecture.</p>
+                        
+                        <h3 style="margin: 1.5rem 0 0.5rem 0; font-size: 1.25rem;">Core Expertise:</h3>
+                        <div class="skills-grid">
+                            <span class="skill-tag">HTML5 / CSS3</span>
+                            <span class="skill-tag">JavaScript (ES6+)</span>
+                            <span class="skill-tag">Responsive Design</span>
+                            <span class="skill-tag">Database Architecture</span>
+                            <span class="skill-tag">UI/UX Strategy</span>
+                            <span class="skill-tag">Web Optimization</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">My Philosophy</h3>
+                            <p style="font-size: 0.95rem; color: #475569;">I believe great code shouldn't just run efficiently—it should also make life easier for the end user. Every project is approached with scalable methodology and design principles in mind.</p>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Education & Growth</h3>
+                            <div class="edu-box">
+                                <p style="margin:0; font-weight:600; color:var(--text-dark);">Continuous Tech Evolution</p>
+                                <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">Specialized academic growth in modern technology, system designs, and layout architectures.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio" class="page-view">
+        <section>
+            <h2 class="section-title">My Projects</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img">
+                        <div class="card-img-mockup">E-Comm App UI</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>E-Commerce Platform</h3>
+                        <p>A sleek, highly functional online marketplace built with full fluid responsiveness, interactive cart micro-interactions, and secure database integration.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <div class="card-img-mockup" style="background: rgba(59,130,246,0.15)">Analytics Chart v2</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Data Analytics Dashboard</h3>
+                        <p>An interactive, data-driven interface tracking high-priority user metrics, performance logs, and deep system analytics in real time.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <div class="card-img-mockup">SQL Workflow Dev</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Registration System</h3>
+                        <p>A clean structural framework optimized explicitly for parsing complex relational database workflows and scaling access control lists safely.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page-view">
+        <section>
+            <h2 class="section-title">Get In Touch</h2>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks Prabhat will get back to you soon!');">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Your Email Address" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="How can I help you today?" required></textarea>
+                </div>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <span>Prabhat Bhatta</span>. All rights reserved. Handcrafted with passion.</p>
+    </footer>
+
+    <!-- JavaScript Navigation Script -->
+    <script>
+        function navigateTo(pageId) {
+            // Hide all pages completely from layout flow
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+
+            // Remove active status indicator across all header navigation elements
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Target and cleanly transition to the active section view layout
+            const activePage = document.getElementById(pageId);
+            if(activePage) {
+                activePage.classList.add('active-page');
+            }
+
+            // Highlight chosen navigation header choice dynamically
+            const activeLink = document.getElementById('link-' + pageId);
+            if(activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Instantly snap screen position back to the top of the newly displayed page
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    </script>
+</body>
+</html>
